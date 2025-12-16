@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake: God Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="gameWrapper">
+        <canvas id="bgCanvas" width="600" height="600"></canvas>
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        <div class="scanlines"></div>
+        <div class="flash-overlay" id="flashOverlay"></div>
+        
+        <div id="langScreen">
+            <h2 class="chromatic" style="margin-bottom: 50px; color: #00ffff; font-size: 40px; letter-spacing: 5px; text-align: center;">SYSTEM<br>LANGUAGE</h2>
+            <button class="lang-btn" onclick="setLanguage('en')">ENGLISH</button>
+            <button class="lang-btn" onclick="setLanguage('fr')">FRANÇAIS</button>
+            <button class="lang-btn" style="font-family: 'Lalezar';" onclick="setLanguage('fa')">فارسی</button>
+        </div>
+
+        <div id="bootScreen"></div>
+
+        <div id="menuOverlay">
+            <h1 id="menuTitle" class="chromatic">NEON SNAKE</h1>
+            <p id="menuSubtitle" style="color: #aaa; font-size: 20px; letter-spacing: 8px; margin-top: -10px;">GOD EDITION</p>
+            
+            <p id="menuDiffLabel" style="color: #00ffff; font-size: 16px; margin-top: 50px;">DIFFICULTY INIT:</p>
+            <div class="btn-group">
+                <button id="btnEasy" class="difficulty-btn" onclick="startGameSequence('easy')">EASY</button>
+                <button id="btnNormal" class="difficulty-btn" onclick="startGameSequence('normal')">NORMAL</button>
+                <button id="btnHard" class="difficulty-btn" onclick="startGameSequence('hard')">HARD</button>
+            </div>
+            
+            <p style="margin-top: 60px; color: #888; font-size: 16px;">
+                <span id="highScoreLabel">HIGH SCORE</span>: <span id="highScoreDisplay" style="color:#fff; text-shadow:0 0 10px #fff;">0</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="meta-controls">
+        <button id="resetBtn" class="game-ctrl-btn" onclick="resetGame()">↻</button>
+        <button id="homeBtn" class="game-ctrl-btn" onclick="backToMenu()">⌂</button>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-up" onclick="handleInput('ArrowUp')">▲</button>
+        <button class="btn btn-left" onclick="handleInput('ArrowLeft')">◄</button>
+        <button class="btn btn-down" onclick="handleInput('ArrowDown')">▼</button>
+        <button class="btn btn-right" onclick="handleInput('ArrowRight')">►</button>
+        <button class="btn btn-dash" onmousedown="handleDash(true)" onmouseup="handleDash(false)" ontouchstart="handleDash(true)" ontouchend="handleDash(false)">⚡</button>
+    </div>
+    <p id="infoText" class="info-text">HOLD SPACE FOR HYPER-BOOST</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
